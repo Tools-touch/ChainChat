@@ -40,7 +40,7 @@ app.get('/access/status', async (req, res) => {
   if (!address) return res.status(400).json({ ok: false, msg: 'address required' })
   const active = await isActive(address)
   const used = dailyUsage.get(`${dayKey()}:${address}`) || 0
-  res.json({ ok: true, active, used, daily_limit: Number(process.env.DAILY_TOKENS || 20000) })
+  res.json({ ok: true, data: {active, used, daily_limit: Number(process.env.DAILY_TOKENS || 20000)} })
 })
 
 /** 聊天：校验地址→链上资格→配额→转发 DeepSeek */

@@ -1,9 +1,8 @@
+import MarkdownViewer from "@/components/MarkdownViewer.tsx";
 import { useState } from "react";
 import { useChatStore } from "../stores/chatStore";
 import { useAccount } from "wagmi";
-import axios from "axios";
-
-const BACKEND = import.meta.env.VITE_SERVER as string;
+import { API } from "@/api";
 
 export default function Chat() {
     const { messages, addMessage, clear } = useChatStore();
@@ -18,14 +17,16 @@ export default function Chat() {
         setLoading(true);
 
         try {
-            const r = await axios.post(
-                `${BACKEND}/chat`,
-                { model: "deepseek-chat", messages: [{ role: "user", content: input }], max_tokens: 512 },
-                { headers: { "x-address": address } }
-            );
-            addMessage("assistant", r?.data?.data?.choices?.[0]?.message?.content || "(无内容)");
+            const res = await API.chatSend(address, {
+                model: "deepseek-chat",
+                messages: [{ role: "user", content: input }],
+                max_tokens: 512,
+            });
+            console.log(res)
+            addMessage("assistant", res.data.data.choices[0].message.content || "(无内容)");
         } catch (e: any) {
-            addMessage("assistant", `调用失败: ${e?.message}`);
+
+            addMessage("assistant", `调用失败: ${e}`);
         } finally {
             setLoading(false);
         }
@@ -45,7 +46,8 @@ export default function Chat() {
                                 m.role === "user" ? "bg-indigo-500 text-white" : "bg-gray-200 text-gray-800"
                             }`}
                         >
-                            {m.content}
+                            <MarkdownViewer source={m.content} />
+
                         </div>
                     </div>
                 ))}

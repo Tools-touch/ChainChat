@@ -134,8 +134,8 @@ export default function App() {
                             </button>
                         </>
                     ) : (
-                        <button className="btn" onClick={onConnect} disabled={connectStatus === 'connecting'}>
-                            {connectStatus === 'connecting' ? 'Connecting…' : 'Connect Wallet'}
+                        <button className="btn" onClick={onConnect} disabled={(connectStatus as string) === 'connecting'}>
+                            {(connectStatus as string) === 'connecting' ? 'Connecting…' : 'Connect Wallet'}
                         </button>
                     )}
                 </div>
