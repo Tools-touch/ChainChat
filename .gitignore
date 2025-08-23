@@ -45,6 +45,7 @@ node_modules
 
 # System
 .DS_Store
+.DS_Store
 
 # Bundle
 dist
