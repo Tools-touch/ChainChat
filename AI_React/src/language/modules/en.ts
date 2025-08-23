@@ -1,54 +1,46 @@
 export default {
-    size: {
-        small: 'Small',
-        middle: 'Middle',
-        large: 'Large'
+    app: {
+        title: "ChainChat",
+        copyright: "ChainChat ©2025"
     },
-    button: {
-        confirm: "Confirm",
-        cancel: "Cancel"
+    sidebar: {
+        newChat: "New Chat",
+        defaultChat: "Default Chat",
+        placeholder: "Untitled Chat"
     },
-    system: {
-        layoutSettings: 'Layout Setting',
-        screenSettings: 'Screen Setting',
-        logoAndAvatar: 'Logo And Avatar',
-        navigateTabs: 'Navigate Tabs',
-        breadcrumb: 'Breadcrumb',
-        footer: 'Footer',
-        profile: 'Profile',
-        changePassword: 'Change Password',
-        logout: 'Logout'
+    topBar: {
+        toggleSidebar: "Toggle Sidebar",
+        settings: "Settings",
+        language: "Language",
+        refresh: "Refresh",
+        shake: "Shake",
+        unShake: "UnShake",
+        network: "Network",
+        status: "Status",
+        disconnect: "Disconnect",
+        connect: "Connect",
+        connecting: "Connecting ...",
+        todayUse: "Today Use"
     },
-    userManage: {
-        label: 'User Manage',
-        baseInfo: 'Base Info'
+    chat: {
+        inputPlaceholder: "Type your message...",
+        clear: "Clear",
+        send: "Send",
+        sending: "Sending...",
+        error: "Call failed",
+        introduce: "Welcome to pledge and use AI"
     },
-    dashboard: {
-        label: 'Dashboard',
-    },
-    login: {
-        auth: "Authenticator",
-        label: "Login",
-        reset: "Reset",
-        username: "Username",
-        password: "Password",
-        pleaseInputUsername: "please input username",
-        pleaseInputPassword: "please input password",
-        pleaseInputPinCode: "please input pin code",
-        loginSuccess: "Login Success",
-        mnemonic: "mnemonic",
-        zkLogin: "ZKLogin",
-        webAuth: "WebAuth",
-        invite: "Invite Code",
-        register: "Register",
-    },
-    home: {
-        label: 'Home',
-        welcome: "Welcome"
-    },
-    tipPage: {
-        noPage: 'Sorry, the page you visited does not exist.',
-        backHome: 'Back home',
-    }
+    chatModal: {
+        whatWallet: "What is a Wallet",
+        easyLogin: {
+            title: "Easy Login",
+            introduce: "No need to create new accounts and passwords for every website.\n" +
+                "                                Just connect your wallet and get going."
+        },
+        storeAssets: {
+            title: "Store your Digital Assets",
+            introduce: "Send, receive, store, and display your digital assets like NFTs & coins."
+        }
 
+    }
 };

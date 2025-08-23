@@ -1,7 +1,10 @@
 import {AxiosError, type AxiosInstance, type AxiosResponse, type InternalAxiosRequestConfig} from "axios";
 import {message} from 'antd'
 import {STORAGE} from "@/const";
-
+export interface DataRes {
+    ok: Boolean,
+    msg: string
+}
 export function interceptor(axios: AxiosInstance) {
     axios.interceptors.request.use(
         (config: InternalAxiosRequestConfig) => {
@@ -22,14 +25,24 @@ export function interceptor(axios: AxiosInstance) {
             const {data} = response
             const {ok, message: msg} = data
             if (ok) {
-                return response;
+                return response.data;
             } else {
-                message.error(msg)
-                return Promise.reject(msg)
+                message.error(msg);
+                return Promise.reject(msg);
             }
         },
         async (error: AxiosError) => {
-            message.error(error.message)
+            const res: AxiosResponse<any> | undefined = error.response;
+
+            if (res?.data) {
+                // 假设后端返回格式是 { ok: boolean, msg: string }
+                const { ok, msg } = res.data as { ok?: boolean; msg?: string };
+                if (!ok) {
+                    message.error(msg);
+                }
+            } else {
+                message.error(error.message || "请求失败");
+            }
             return Promise.reject(error.message);
         })
 }

@@ -1,7 +1,5 @@
 @import "tailwindcss";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@config "../../tailwind.config.js";
 
 :root {
   color-scheme: light dark;
@@ -33,7 +31,9 @@
     --muted: #475569;
   }
 }
-
+button{
+    cursor: pointer;
+}
 body, #root {
   min-height: 100dvh;
   margin: 0;
